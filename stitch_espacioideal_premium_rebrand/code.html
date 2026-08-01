@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EspacioIdeal | Cuestionario de Diseño</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#c8c6c5",
+                      "surface-container-low": "#f4f4f0",
+                      "surface-variant": "#e3e3df",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#1b1c1c",
+                      "on-tertiary-fixed-variant": "#3e4a3d",
+                      "on-tertiary-container": "#8a9787",
+                      "outline-variant": "#c4c7c7",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#949393",
+                      "on-secondary-fixed-variant": "#454744",
+                      "outline": "#747878",
+                      "on-primary-fixed-variant": "#474747",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dadad6",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "secondary-fixed": "#e3e3de",
+                      "surface": "#faf9f5",
+                      "surface-bright": "#faf9f5",
+                      "on-secondary-container": "#62635f",
+                      "error-container": "#ffdad6",
+                      "primary": "#171818",
+                      "surface-container-highest": "#e3e3df",
+                      "on-tertiary-fixed": "#131e13",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#e4e2e1",
+                      "on-secondary-fixed": "#1a1c19",
+                      "inverse-on-surface": "#f1f1ed",
+                      "tertiary-container": "#232f23",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#1a1c1a",
+                      "background": "#faf9f5",
+                      "tertiary": "#0f1a10",
+                      "inverse-surface": "#2f312e",
+                      "primary-container": "#2c2c2c",
+                      "secondary": "#5d5f5b",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#eeeeea",
+                      "surface-container-high": "#e8e8e4",
+                      "tertiary-fixed": "#d9e6d5",
+                      "on-surface-variant": "#444748",
+                      "surface-tint": "#5f5e5e",
+                      "secondary-container": "#e0e0db",
+                      "on-background": "#1a1c1a",
+                      "secondary-fixed-dim": "#c6c7c2",
+                      "tertiary-fixed-dim": "#bdcab9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "grid-gutter": "2rem",
+                      "editorial-width": "48rem",
+                      "stack-lg": "2rem",
+                      "stack-sm": "0.5rem",
+                      "section-gap": "5rem",
+                      "container-max": "1200px",
+                      "stack-md": "1rem"
+              },
+              "fontFamily": {
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Inter"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "label-caps": ["Inter"],
+                      "headline-sm": ["Playfair Display"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        
+        /* Framer-Motion style transitions */
+        .step-transition {
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .step-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            position: absolute;
+        }
+        .step-visible {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        .loader-spin {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-in-out {
+            animation: fadeInOut 2s infinite;
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Header: TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-outline-variant/30">
+<nav class="flex justify-between items-center px-grid-gutter py-stack-md max-w-container-max mx-auto">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">EspacioIdeal</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:opacity-70 transition-opacity duration-300" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:opacity-70 transition-opacity duration-300" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:opacity-70 transition-opacity duration-300" href="#">Magazine</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+<button class="text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-20 min-h-screen flex flex-col items-center">
+<div class="w-full max-w-editorial-width px-grid-gutter flex flex-col gap-12">
+<!-- Progress Indicator -->
+<div class="flex justify-between items-end">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">
+                    Paso <span id="current-step-num">01</span> / 03
+                </div>
+<div class="w-32 h-[2px] bg-outline-variant/30 relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-700 ease-out" id="progress-bar" style="width: 33%"></div>
+</div>
+</div>
+<div class="relative" id="quiz-container">
+<!-- Step 1 -->
+<div class="step-transition step-visible flex flex-col gap-8" id="step-1">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                        ¿Cuál es el espíritu predominante que buscas para tu nuevo hogar?
+                    </h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<button class="group flex flex-col items-start p-8 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left" onclick="goToStep(2)">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary" data-icon="architecture">architecture</span>
+<span class="font-headline-sm text-headline-sm mb-2">Minimalismo Sereno</span>
+<p class="text-on-surface-variant font-body-md text-sm">Líneas puras, espacios abiertos y una paleta monocromática que invita a la calma absoluta.</p>
+</button>
+<button class="group flex flex-col items-start p-8 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left" onclick="goToStep(2)">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary" data-icon="nature_people">nature_people</span>
+<span class="font-headline-sm text-headline-sm mb-2">Refugio Orgánico</span>
+<p class="text-on-surface-variant font-body-md text-sm">Materiales naturales, texturas ricas y una conexión fluida con el entorno exterior.</p>
+</button>
+<button class="group flex flex-col items-start p-8 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left" onclick="goToStep(2)">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary" data-icon="museum">museum</span>
+<span class="font-headline-sm text-headline-sm mb-2">Clásico Contemporáneo</span>
+<p class="text-on-surface-variant font-body-md text-sm">Elegancia atemporal mezclada con piezas de diseño moderno y toques sofisticados.</p>
+</button>
+<button class="group flex flex-col items-start p-8 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.02] transition-all duration-300 text-left" onclick="goToStep(2)">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-headline-sm text-headline-sm mb-2">Ecléctico Curado</span>
+<p class="text-on-surface-variant font-body-md text-sm">Una mezcla audaz de épocas, colores y arte que refleja una personalidad vibrante.</p>
+</button>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="step-transition step-hidden flex flex-col gap-8" id="step-2">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                        ¿Qué estancia es la prioridad de tu transformación?
+                    </h1>
+<div class="grid grid-cols-1 gap-4">
+<button class="group flex items-center gap-6 p-6 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.01] transition-all duration-300 text-left" onclick="goToStep(3)">
+<div class="w-24 h-24 flex-shrink-0 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist living room with high ceilings, large floor-to-ceiling windows, a low-profile charcoal grey sofa, and a single sculptural marble coffee table. Soft morning light fills the room, highlighting the creamy white walls and light oak flooring. The atmosphere is sophisticated, airy, and high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuYVhi586uPXOE_tcIDRZxoQhzJZMihWf-nWV_q6pk_-ojAmxCE8Hl6FyEY7A6jJb5IZhx7Vk3FfgcIxY3jeqMKRBnmmMMBNreYj1dHtmv0p1Z9w6x1maxGSvNEhL-LSD2GIAP5jRqoO6it1N9XNPTAQYBdrMXFqPz8oaevANB_Jkje59wbYMrHyS15lpLON_pttLBhNieH9c37LLgE_5fBlU_8CGD139IPLo4uxldz0KeWaq5Vvgp"/>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Salón Social</span>
+<p class="text-on-surface-variant font-body-md text-sm">El corazón de la casa, diseñado para el encuentro y la distinción.</p>
+</div>
+</button>
+<button class="group flex items-center gap-6 p-6 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.01] transition-all duration-300 text-left" onclick="goToStep(3)">
+<div class="w-24 h-24 flex-shrink-0 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A luxury modern kitchen with seamless dark walnut cabinetry, a monolithic black granite island, and integrated high-end appliances. Minimalist pendant lighting hangs above the island. The design is sleek, functional, and uses a rich tonal palette of deep browns and charcoal. High-end architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDru-YepvjT6erqwFsVYxgYOi9pAjfHlCEe-TxtgefYNGr167pxATdFQ3Ir19o5Vgdrhpb7jKsvEF3sRaL-QC7wsN-467cOuFU6gB3adsXOdIc3lZOUIzbjssZzZtlAvISUng4j-sE3mYYsRQdZiQwq4Z0w7IxgPSgqZgUeH8AQzqwLIKcNRsepfx5vrvI3tTlBEOmE1OFXBINJDSo-C-HQz-j6XsfZO49LuCNjgxVBf8_ZVmmQk78N"/>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Cocina de Autor</span>
+<p class="text-on-surface-variant font-body-md text-sm">Funcionalidad técnica envuelta en una estética de vanguardia.</p>
+</div>
+</button>
+<button class="group flex items-center gap-6 p-6 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary hover:scale-[1.01] transition-all duration-300 text-left" onclick="goToStep(3)">
+<div class="w-24 h-24 flex-shrink-0 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serene master bedroom sanctuary featuring a plush upholstered bed in linen fabric, soft layered textiles in sage and cream, and warm ambient lighting from minimalist brass wall sconces. Large windows look out onto a peaceful green garden. The mood is intimate, quiet, and deeply relaxing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUttt4GIJV6ZuLHN4SWONMYsm7kx7-AlDS5QRotG0Ee_susmQzGuGUi6zxxsqJLmPMwE251hecEQ0ebioeuq0r-RitmOYgFjVGwyMP7ZGDji24zT2tmIygt-TAyZ2sBQDn19QRG-IXTqHVh-BFEQJIgYGbEPzhjS5vLQmREbEHsVbZh5lw-NC1NssocosDdjIw2iAIxBODhzral1r3DxMOif_sh2e2HizMHL8Q3zQBcPszdS_1RGt8"/>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Suite de Descanso</span>
+<p class="text-on-surface-variant font-body-md text-sm">Un refugio personal donde la comodidad y el lujo se entrelazan.</p>
+</div>
+</button>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="step-transition step-hidden flex flex-col gap-8" id="step-3">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                        Finalmente, hablemos de la luz y el tono.
+                    </h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="cursor-pointer group flex flex-col border border-outline-variant/50 hover:border-primary transition-all duration-300" onclick="finishQuiz()">
+<div class="h-64 bg-surface-container-high relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A bright and airy interior with high-key lighting, featuring off-white surfaces, light-colored wood accents, and pale grey textiles. The scene is bathed in natural sunlight, creating a fresh, uplifting, and energetic mood. Minimalist decor with plenty of negative space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeG7HIAowkx3PigS50iknl6V28axm69SaGDUpoxjf6Gso8hyYM2lnR-GXJAZsxzqlQ2qFD9c8SdA_BPwnfHyeasEzHyxbRWBpn_dySF8jZ7e9orAkhYI_FPaNd-ujBSEUMjlyPvooOoqR1Ot93zcv0IKnUaW3zenQhBbLurJY0ad-GDgTXKexWWSU0iJTmrmjaknFLPNndev9suDXSzTF79AhMxnr-3WB81u3FNVoNA-Q4KRql5zHI"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="p-6 bg-surface-container-lowest">
+<span class="font-headline-sm text-headline-sm block">Luminosidad Radiante</span>
+<p class="text-on-surface-variant font-body-md text-sm mt-2">Blancos puros, maderas claras y una inundación de luz natural.</p>
+</div>
+</div>
+<div class="cursor-pointer group flex flex-col border border-outline-variant/50 hover:border-primary transition-all duration-300" onclick="finishQuiz()">
+<div class="h-64 bg-surface-container-high relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A moody and dramatic interior with low-key lighting, featuring dark charcoal walls, velvet fabrics in deep forest green, and focused spotlighting on art pieces. The atmosphere is cozy, sophisticated, and mysterious, evoking the feeling of a private members club or an elite library." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA196ql1XZui40ckdsOBtq16IWsLyIxnlfDS1BV97TNkMMyeZwMblkxwvZHMnC_EBPSLuo2pyPLvvFonKv-d4qCTqP6O0BEpBJSmci0N_DsFBBmcecC_O8ZfA2WT9G36YV2YoN8tqAqfd9cPEVJLdPgFzIQdaTh0uDVhRWoF1Mxj0CPqsN8NNe5Zdj2kVl7iOImy70pcTvVBsWlhbyZaX6BPSObFktKjW9ZiOWKx9Z0VnafYVg80_V0"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="p-6 bg-surface-container-lowest">
+<span class="font-headline-sm text-headline-sm block">Penumbra Sofisticada</span>
+<p class="text-on-surface-variant font-body-md text-sm mt-2">Colores profundos, texturas aterciopeladas y luz ambiental cálida.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Loading State (Analizing) -->
+<div class="step-transition step-hidden flex flex-col items-center justify-center gap-12 py-20 text-center" id="loading-state">
+<div class="relative w-24 h-24">
+<div class="absolute inset-0 border border-outline-variant/30 rounded-full"></div>
+<div class="absolute inset-0 border-t-2 border-primary rounded-full loader-spin"></div>
+</div>
+<div class="flex flex-col gap-4">
+<h2 class="font-display-lg text-headline-md text-primary h-12 flex items-center justify-center" id="loading-text">
+                            Analizando tus preferencias...
+                        </h2>
+<p class="text-on-surface-variant font-body-md italic fade-in-out">
+                            Estamos curando una propuesta exclusiva para tu perfil de diseño.
+                        </p>
+</div>
+</div>
+<!-- Result State (Final) -->
+<div class="step-transition step-hidden flex flex-col gap-8 text-center items-center" id="result-state">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="verified">verified</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                        Tu visión ha sido capturada.
+                    </h1>
+<p class="max-w-md text-on-surface-variant font-body-lg mb-8">
+                        Nuestros expertos están revisando tus respuestas para crear tu 'Moodboard' personalizado. Recibirás un correo con tu dossier exclusivo en breve.
+                    </p>
+<button class="bg-primary text-on-primary px-12 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:opacity-90 transition-opacity">
+                        Ver mi Colección Temporal
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest w-full py-20 border-t border-outline-variant/20 mt-auto">
+<div class="max-w-editorial-width mx-auto px-grid-gutter flex flex-col md:flex-row justify-between items-center gap-stack-lg">
+<div class="font-display-lg-mobile text-display-lg-mobile opacity-30">EspacioIdeal</div>
+<div class="flex flex-wrap justify-center gap-8 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Editorial Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<p class="text-on-surface-variant font-body-md opacity-60">© 2024 EspacioIdeal. The Curated Space.</p>
+</div>
+</footer>
+<script>
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        const loadingTexts = [
+            "Analizando tus preferencias...",
+            "Diseñando tu espacio ideal...",
+            "Curando texturas y materiales...",
+            "Finalizando tu perfil estético..."
+        ];
+
+        function goToStep(step) {
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${step}`);
+            const progressBar = document.getElementById('progress-bar');
+            const stepNum = document.getElementById('current-step-num');
+
+            // Hide current
+            currentEl.classList.replace('step-visible', 'step-hidden');
+            
+            // Wait for transition, then show next
+            setTimeout(() => {
+                currentStep = step;
+                nextEl.classList.replace('step-hidden', 'step-visible');
+                
+                // Update progress
+                const progressPercent = (step / totalSteps) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                stepNum.textContent = step.toString().padStart(2, '0');
+                
+                // Scroll to top of container for accessibility
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 600);
+        }
+
+        function finishQuiz() {
+            const currentEl = document.getElementById(`step-3`);
+            const loadingEl = document.getElementById('loading-state');
+            const resultEl = document.getElementById('result-state');
+            const progressBar = document.getElementById('progress-bar');
+            const loadingTextEl = document.getElementById('loading-text');
+
+            currentEl.classList.replace('step-visible', 'step-hidden');
+
+            setTimeout(() => {
+                loadingEl.classList.replace('step-hidden', 'step-visible');
+                progressBar.style.width = '100%';
+                
+                // Animate text changes
+                let textIndex = 0;
+                const interval = setInterval(() => {
+                    textIndex++;
+                    if(textIndex < loadingTexts.length) {
+                        loadingTextEl.style.opacity = 0;
+                        setTimeout(() => {
+                            loadingTextEl.textContent = loadingTexts[textIndex];
+                            loadingTextEl.style.opacity = 1;
+                        }, 300);
+                    } else {
+                        clearInterval(interval);
+                        showFinalResult();
+                    }
+                }, 1500);
+
+            }, 600);
+        }
+
+        function showFinalResult() {
+            const loadingEl = document.getElementById('loading-state');
+            const resultEl = document.getElementById('result-state');
+
+            loadingEl.classList.replace('step-visible', 'step-hidden');
+            setTimeout(() => {
+                resultEl.classList.replace('step-hidden', 'step-visible');
+            }, 600);
+        }
+    </script>
+</body></html>

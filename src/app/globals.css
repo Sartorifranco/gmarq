@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f5;
+  --foreground: #1a1c1a;
+  --surface: #faf9f5;
+  --surface-low: #f4f4f0;
+  --surface-container: #eeeeea;
+  --surface-high: #e8e8e4;
+  --surface-highest: #e3e3df;
+  --ink: #141516;
+  --muted: #3a3d3e;
+  --outline: #5c6061;
+  --line: #d8d8d2;
+  --line-strong: #b5b8b8;
+  --primary: #171818;
+  --on-primary: #ffffff;
+  --primary-container: #2c2c2c;
+  --secondary: #4a4c48;
+  --sage: #2f3b2f;
+  --sage-soft: rgba(62, 74, 61, 0.12);
+  --sage-mid: #5f6d5c;
+  --card: #ffffff;
+  --inverse: #2f312e;
+  --error: #93000a;
+  --error-soft: #ffdad6;
+  --shadow-lift: 0 18px 40px rgba(23, 24, 24, 0.06);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .label-caps {
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[var(--primary)] px-6 py-3 text-sm font-medium text-[var(--on-primary)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--primary-container)];
+    border-radius: 0.25rem;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-[var(--primary)] bg-transparent px-6 py-3 text-sm font-medium text-[var(--primary)] transition duration-200 hover:scale-[1.02] hover:bg-white/70;
+    border-radius: 0.25rem;
+  }
+
+  .editorial-card {
+    @apply border border-[var(--line)] bg-[var(--card)] transition duration-300;
+    border-radius: 0.25rem;
+  }
+
+  .editorial-card:hover {
+    box-shadow: var(--shadow-lift);
+  }
+}

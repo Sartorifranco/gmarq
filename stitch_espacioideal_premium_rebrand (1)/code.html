@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EspacioIdeal | Informe de Diseño Curado</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-low": "#f4f4f0",
+                        "surface-variant": "#e3e3df",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#3e4a3d",
+                        "on-tertiary-container": "#8a9787",
+                        "outline-variant": "#c4c7c7",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#949393",
+                        "on-secondary-fixed-variant": "#454744",
+                        "outline": "#747878",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadad6",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed": "#e3e3de",
+                        "surface": "#faf9f5",
+                        "surface-bright": "#faf9f5",
+                        "on-secondary-container": "#62635f",
+                        "error-container": "#ffdad6",
+                        "primary": "#171818",
+                        "surface-container-highest": "#e3e3df",
+                        "on-tertiary-fixed": "#131e13",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e4e2e1",
+                        "on-secondary-fixed": "#1a1c19",
+                        "inverse-on-surface": "#f1f1ed",
+                        "tertiary-container": "#232f23",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1a",
+                        "background": "#faf9f5",
+                        "tertiary": "#0f1a10",
+                        "inverse-surface": "#2f312e",
+                        "primary-container": "#2c2c2c",
+                        "secondary": "#5d5f5b",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeeea",
+                        "surface-container-high": "#e8e8e4",
+                        "tertiary-fixed": "#d9e6d5",
+                        "on-surface-variant": "#444748",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#e0e0db",
+                        "on-background": "#1a1c1a",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "tertiary-fixed-dim": "#bdcab9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-gutter": "2rem",
+                        "editorial-width": "48rem",
+                        "stack-lg": "2rem",
+                        "stack-sm": "0.5rem",
+                        "section-gap": "5rem",
+                        "container-max": "1200px",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf9f5;
+            color: #1a1c1a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .text-balance {
+            text-wrap: balance;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30">
+<nav class="flex justify-between items-center px-grid-gutter py-4 max-w-container-max mx-auto">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight font-bold">
+                EspacioIdeal
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:opacity-70 transition-opacity duration-300" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:opacity-70 transition-opacity duration-300" href="#">Services</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Magazine</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-70 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</button>
+<button class="hover:opacity-70 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative px-grid-gutter max-w-container-max mx-auto mb-20">
+<div class="flex flex-col md:flex-row items-end gap-10">
+<div class="md:w-1/2 z-10">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block uppercase">Informe Personalizado № 842</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-8 text-balance">Serenidad en el Salón Contemporáneo</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Una propuesta que equilibra texturas orgánicas con líneas arquitectónicas puras, diseñada para elevar el bienestar diario a través del entorno.
+                    </p>
+</div>
+<div class="md:w-2/3 -mr-24 relative">
+<div class="aspect-[4/5] md:aspect-[16/9] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A luxurious, high-end minimalist living room featuring a curved cream-colored sofa, large floor-to-ceiling windows with soft linen drapes, and a low-profile travertine coffee table. The lighting is soft morning sunlight filtering through the curtains, creating a serene and airy atmosphere. The color palette is composed of warm greys, bone white, and subtle sage accents, following an editorial photography style for an interior design magazine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxmrKDVqnG_zN7nyDzBMszs9PVyHUCTckcnNR5F-pgY6-lVPVe3ylANy0fSaPxJgNPtv92A6OHCxTyA2gqS6kgYg-h02PPC-uAb5TZUYARPNJkZyeUJFoUKU-STlX8I0cPUH_nfkuI6DT8QKsuvWimmidLyUOvjZ7HNci1N4OyZii9YKBjeeSWv2HuK7QxhG-FrDrpDUbmpHvhZqby4RdyasxngIHaENkbTH-sTv8v1voPWt9TjKZ-"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Color Palette Section -->
+<section class="py-20 bg-surface-container-low">
+<div class="max-w-editorial-width mx-auto px-grid-gutter text-center">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-10">La Paleta Cromática</h2>
+<div class="flex justify-center flex-wrap gap-8">
+<div class="flex flex-col items-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-[#F5F5F0] border border-outline-variant transition-transform group-hover:scale-110 duration-300 shadow-sm"></div>
+<span class="font-label-caps text-[10px] tracking-widest">CREMA HUESO</span>
+</div>
+<div class="flex flex-col items-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-[#E5E5E1] border border-outline-variant transition-transform group-hover:scale-110 duration-300 shadow-sm"></div>
+<span class="font-label-caps text-[10px] tracking-widest">GRIS CÁLIDO</span>
+</div>
+<div class="flex flex-col items-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-[#5D5F5B] border border-outline-variant transition-transform group-hover:scale-110 duration-300 shadow-sm"></div>
+<span class="font-label-caps text-[10px] tracking-widest">CARBÓN VEGETAL</span>
+</div>
+<div class="flex flex-col items-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-[#BDCAB9] border border-outline-variant transition-transform group-hover:scale-110 duration-300 shadow-sm"></div>
+<span class="font-label-caps text-[10px] tracking-widest">SALVIA SUAVE</span>
+</div>
+<div class="flex flex-col items-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-[#171818] border border-outline-variant transition-transform group-hover:scale-110 duration-300 shadow-sm"></div>
+<span class="font-label-caps text-[10px] tracking-widest">OBSIDIANA</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Description Section -->
+<section class="py-20">
+<div class="max-w-editorial-width mx-auto px-grid-gutter">
+<div class="border-l-2 border-primary pl-8 mb-12">
+<p class="font-headline-md text-headline-md text-primary italic leading-relaxed">
+                        "La belleza de un espacio no reside en su opulencia, sino en la armonía de sus silencios visuales."
+                    </p>
+</div>
+<div class="space-y-6 text-on-surface-variant leading-relaxed text-justify">
+<p>
+                        Para este proyecto de renovación, nuestra IA ha identificado una necesidad de apertura y fluidez. El uso de materiales honestos como la piedra travertino y el roble natural no solo aporta una textura rica al tacto, sino que también ancla el espacio en una estética atemporal.
+                    </p>
+<p>
+                        Se recomienda priorizar la luz indirecta para suavizar las transiciones entre las áreas de descanso y de lectura. La paleta de neutros se ve puntuada por el verde salvia, introduciendo un elemento biofílico que reduce el estrés visual y promueve la concentración.
+                    </p>
+<p>
+                        Cada pieza seleccionada a continuación ha sido filtrada bajo criterios de ergonomía, materialidad y cohesión estética con el concepto de "Minimalismo Cálido".
+                    </p>
+</div>
+</div>
+</section>
+<!-- Product Grid Section -->
+<section class="py-20 px-grid-gutter max-w-container-max mx-auto border-t border-outline-variant/30">
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary">Piezas Curadas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Disponibles ahora en Mercado Libre</p>
+</div>
+<button class="hidden md:flex items-center gap-2 font-label-caps text-label-caps text-primary hover:opacity-70 transition-opacity">
+                    VER TODO <span class="material-symbols-outlined">trending_flat</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Product 1 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500">
+<div class="aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="High-quality professional studio shot of a minimalist curved ivory-colored sofa with bouclé fabric. The lighting is crisp and clean against a neutral studio background, highlighting the soft texture and organic shape of the furniture piece. Perfect for a modern, high-end interior design catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYwYGFx0P0Y7cZalxuJifyrAkqd5A-ZVbByEBsskwZuPA8nJEIfnvCPAOGwZlz6ZQHyVYEZF0Py5U5nyEl0mU7SjkD7pB1oM1CV5WcY9GFp0Vc_aP3ZXPU36hmoHuHr2Jo5duEwfYQXoyiLKf_inlUbTaSxMnDqH91I_RTozEFfSQzKWvfwZSoOTKbcLf0jbG7kfh_paoyDaUhbssyoq64LIy6j6HK3wzV4YMh5KrzrdxVNP6H2BTP"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+<span class="font-label-caps text-[10px] text-primary">DESTACADO</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Sofá Curvo Organic</h3>
+<span class="font-bold text-primary">$89.000</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6 line-clamp-2">Tejido bouclé premium en tono crema con estructura de madera maciza de roble.</p>
+<a class="flex items-center justify-center gap-2 w-full py-4 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all duration-300" href="#">
+                            VER EN MERCADO LIBRE
+                        </a>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500">
+<div class="aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist low coffee table made of authentic beige travertine stone. The design features soft rounded edges and heavy cylindrical legs. Photographed in an editorial style with sharp shadows and bright natural light, showcasing the natural pores and textures of the stone against a cream floor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3RfA6ypP24fWcPOrlyoiiFH1t2armSp-T_GXlRVLDEytoAbegJqSjN50fZhBG0nT8j3qC0vISOA5hjLOJXwOWApMacczNG33ANqt5-y_y6R_6ZIreDE1Jrh2PGYezaDEfwlAv6PiHZVXL5nEMCB1D67hTMzScXfv7-3g6RGWTu4N-2e12gbmmx4hxAhDiSUMBQxMSGdzeGLEb3rFJBQPtAGXMOAenPGXJchbP-jiREbGJvNvn__cA"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Mesa Travertino Zen</h3>
+<span class="font-bold text-primary">$34.500</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6 line-clamp-2">Piedra natural pulida a mano con acabado mate. Ideal para centros de sala minimalistas.</p>
+<a class="flex items-center justify-center gap-2 w-full py-4 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all duration-300" href="#">
+                            VER EN MERCADO LIBRE
+                        </a>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500">
+<div class="aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Modern sculptural floor lamp in matte black finish. The lamp has a slender arching neck and a minimalist spherical shade. It is positioned in a corner of a bright room with warm ambient lighting, creating a sophisticated silhouette against a plain white wall. High-end architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOAiJHes5bvJaJEyyFOCZTCLc6L-PsqFaWunrrOU8DJBvW2NqEB0l-4ToJWxpRnNhXiP_txnIPE5qCiz55g6ltPcZKn-qL0tqENr8KPj0zL2NmtQlmbGhqzXNTGECd456Na3Lo7cPMMheEeMGSTIWgOeFZjh5Yx1rGQlSa8p7SjSsYE7wzYL5bCAKLxcs1IpJhIr8dHpy328LuZRxH-LM5KfdcSdusFvSGmHg0Rhu4z4p0CJfAGrwe"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Lámpara Arch Negro</h3>
+<span class="font-bold text-primary">$18.200</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6 line-clamp-2">Iluminación LED integrada con dimmer táctil. Estructura de acero con acabado satinado.</p>
+<a class="flex items-center justify-center gap-2 w-full py-4 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all duration-300" href="#">
+                            VER EN MERCADO LIBRE
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Consulting CTA -->
+<section class="py-24 px-grid-gutter">
+<div class="max-w-editorial-width mx-auto bg-primary p-12 md:p-20 text-center relative overflow-hidden rounded-xl">
+
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg text-on-primary mb-6">¿Buscas algo más específico?</h2>
+<p class="font-body-lg text-on-primary/80 mb-10 max-w-xl mx-auto">
+                        Nuestros diseñadores expertos pueden refinar este informe AI para adaptarlo exactamente a tus medidas y presupuesto real.
+                    </p>
+<button class="bg-surface text-primary px-10 py-5 rounded-lg font-label-caps text-label-caps tracking-[0.2em] hover:scale-105 active:scale-95 transition-all">
+                        SOLICITAR CONSULTORÍA PERSONAL
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-surface-container-low border-t border-outline-variant/20">
+<div class="max-w-editorial-width mx-auto px-grid-gutter flex flex-col md:flex-row justify-between items-center gap-stack-lg">
+<div class="text-center md:text-left">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary mb-2">EspacioIdeal</div>
+<p class="text-on-surface-variant opacity-60">© 2024 EspacioIdeal. The Curated Space.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Editorial Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for product cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for custom JS effects here
+            });
+        });
+
+        // Simple scroll reveal for editorial sections
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
