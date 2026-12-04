@@ -6,36 +6,84 @@ import {
   getSpaceVisionImage,
   getTextureForCategoria,
 } from "@/lib/reference-images";
+import {
+  BodyTooLargeError,
+  InvalidJsonError,
+  MAX_ANSWER_CHARS,
+  MAX_PHOTO_CHARS,
+  createRateLimiter,
+  getClientId,
+  readJsonBody,
+} from "@/lib/request-guard";
 import { generateVisualProposal } from "@/lib/visual-proposal";
 import type { GenerateReportResponse, QuizAnswers } from "@/types/report";
 
+const ANSWER_FIELDS = [
+  "espacio",
+  "sensacion",
+  "habitos",
+  "iluminacion",
+  "prioridad",
+  "estetica",
+] as const;
+
+const consumeRateLimit = createRateLimiter();
+
 function isValidAnswers(body: unknown): body is QuizAnswers {
   if (!body || typeof body !== "object") return false;
-  const a = body as QuizAnswers;
-  return (
-    typeof a.espacio === "string" &&
-    typeof a.sensacion === "string" &&
-    typeof a.habitos === "string" &&
-    typeof a.iluminacion === "string" &&
-    typeof a.prioridad === "string" &&
-    typeof a.estetica === "string" &&
-    a.espacio.length > 0 &&
-    a.sensacion.length > 0 &&
-    a.habitos.length > 0 &&
-    a.iluminacion.length > 0 &&
-    a.prioridad.length > 0 &&
-    a.estetica.length > 0
-  );
+  const a = body as Record<string, unknown>;
+  return ANSWER_FIELDS.every((field) => {
+    const value = a[field];
+    return (
+      typeof value === "string" &&
+      value.length > 0 &&
+      value.length <= MAX_ANSWER_CHARS
+    );
+  });
 }
 
 export async function POST(request: Request) {
+  if (!consumeRateLimit(getClientId(request))) {
+    return NextResponse.json(
+      { error: "Demasiadas solicitudes. Probá de nuevo en un minuto." },
+      { status: 429 }
+    );
+  }
+
   try {
-    const body = await request.json();
-    const answers = body.answers ?? body;
+    let body: unknown;
+    try {
+      body = await readJsonBody(request);
+    } catch (error) {
+      if (error instanceof BodyTooLargeError) {
+        return NextResponse.json({ error: error.message }, { status: 413 });
+      }
+      if (error instanceof InvalidJsonError) {
+        return NextResponse.json({ error: error.message }, { status: 400 });
+      }
+      throw error;
+    }
+
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { error: "Respuestas del cuestionario incompletas o inválidas." },
+        { status: 400 }
+      );
+    }
+
+    const fields = body as Record<string, unknown>;
+    const answers = fields.answers ?? fields;
     const photoBase64 =
-      typeof body.photoBase64 === "string" ? body.photoBase64 : null;
+      typeof fields.photoBase64 === "string" ? fields.photoBase64 : null;
     const photoMime =
-      typeof body.photoMime === "string" ? body.photoMime : "image/jpeg";
+      typeof fields.photoMime === "string" ? fields.photoMime : "image/jpeg";
+
+    if (photoBase64 !== null && photoBase64.length > MAX_PHOTO_CHARS) {
+      return NextResponse.json(
+        { error: "La foto es demasiado grande." },
+        { status: 413 }
+      );
+    }
 
     if (!isValidAnswers(answers)) {
       return NextResponse.json(
@@ -53,7 +101,6 @@ export async function POST(request: Request) {
 
     let propuestaVisual: string | null = null;
     if (photoBase64 && allowsSpacePhoto(answers.espacio)) {
-      // Limitar tamaño: si viene muy grande, igual intentamos (cliente debería comprimir)
       propuestaVisual = await generateVisualProposal({
         photoBase64,
         mimeType: photoMime,
