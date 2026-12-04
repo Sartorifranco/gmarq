@@ -1,14 +1,9 @@
+import type { CatalogAnswers } from "@/lib/quiz-data";
+import type { SpacePhoto } from "@/lib/space-photo";
+
 type VisualProposalInput = {
-  photoBase64: string;
-  mimeType: string;
-  answers: {
-    espacio: string;
-    sensacion: string;
-    habitos: string;
-    iluminacion: string;
-    prioridad: string;
-    estetica: string;
-  };
+  photo: SpacePhoto;
+  answers: CatalogAnswers;
   concepto?: string;
   vision?: string;
 };
@@ -26,12 +21,6 @@ type GeminiImageResponse = {
   error?: { message?: string };
 };
 
-function stripDataUrl(base64OrDataUrl: string): { data: string; mime: string } {
-  const match = base64OrDataUrl.match(/^data:(.+?);base64,(.+)$/);
-  if (match) return { mime: match[1], data: match[2] };
-  return { mime: "image/jpeg", data: base64OrDataUrl };
-}
-
 /**
  * Edita la foto del espacio con gemini-2.5-flash-image (propuesta visual ligera, no render 3D).
  */
@@ -41,7 +30,7 @@ export async function generateVisualProposal(
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
-  const { data, mime } = stripDataUrl(input.photoBase64);
+  const { photo } = input;
   const prompt = `Sos arquitecto de interiores de Gastardelli Merino Arq.
 El usuario subió una foto de su ${input.answers.espacio} a remodelar.
 
@@ -72,8 +61,8 @@ No agregues texto ni marcas de agua. No reinventes la planta: mejorá el ambient
               { text: prompt },
               {
                 inlineData: {
-                  mimeType: input.mimeType || mime,
-                  data,
+                  mimeType: photo.mimeType,
+                  data: photo.data,
                 },
               },
             ],

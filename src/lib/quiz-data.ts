@@ -1,3 +1,5 @@
+import type { QuizAnswers } from "@/types/report";
+
 export type QuizOption = {
   id: string;
   label: string;
@@ -14,7 +16,7 @@ export type EspacioId =
   | "bano"
   | "casa";
 
-export type QuizStepId = keyof import("@/types/report").QuizAnswers;
+export type QuizStepId = keyof QuizAnswers;
 
 export type QuizStep = {
   id: QuizStepId;
@@ -799,6 +801,55 @@ const ESTETICA_PACKS: QuizOption[][] = [
 export function getEspacioIdByLabel(label: string): EspacioId | null {
   const match = ESPACIO_OPTIONS.find((option) => option.label === label);
   return (match?.id as EspacioId | undefined) ?? null;
+}
+
+declare const catalogBrand: unique symbol;
+
+/** Brief cuyos campos son exactamente etiquetas del catálogo del quiz. */
+export type CatalogAnswers = Readonly<QuizAnswers> & {
+  readonly [catalogBrand]: true;
+};
+
+const ESTETICA_OPTIONS: QuizOption[] = ESTETICA_PACKS.flat();
+
+function findOption(options: QuizOption[], value: unknown): QuizOption | null {
+  if (typeof value !== "string") return null;
+  return options.find((option) => option.label === value) ?? null;
+}
+
+/**
+ * Devuelve el brief solo si cada campo coincide exactamente con una opción del
+ * catálogo para ese espacio. Los valores devueltos son las etiquetas del
+ * catálogo, nunca el texto recibido.
+ */
+export function toCatalogAnswers(input: unknown): CatalogAnswers | null {
+  if (!input || typeof input !== "object") return null;
+  const raw = input as Record<string, unknown>;
+
+  const espacio = findOption(ESPACIO_OPTIONS, raw.espacio);
+  if (!espacio) return null;
+  const espacioId = espacio.id as EspacioId;
+
+  const sensacion = findOption(SENSACION_BY_ESPACIO[espacioId], raw.sensacion);
+  const habitos = findOption(HABITOS_BY_ESPACIO[espacioId], raw.habitos);
+  const iluminacion = findOption(
+    ILUMINACION_BY_ESPACIO[espacioId],
+    raw.iluminacion
+  );
+  const prioridad = findOption(PRIORIDAD_BY_ESPACIO[espacioId], raw.prioridad);
+  const estetica = findOption(ESTETICA_OPTIONS, raw.estetica);
+  if (!sensacion || !habitos || !iluminacion || !prioridad || !estetica) {
+    return null;
+  }
+
+  return Object.freeze({
+    espacio: espacio.label,
+    sensacion: sensacion.label,
+    habitos: habitos.label,
+    iluminacion: iluminacion.label,
+    prioridad: prioridad.label,
+    estetica: estetica.label,
+  }) as CatalogAnswers;
 }
 
 export function getArchitectNote(espacioLabel: string, seed: number): string {
