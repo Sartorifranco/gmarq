@@ -1,4 +1,5 @@
-import type { FaseProyecto, GeminiReport, QuizAnswers } from "@/types/report";
+import type { CatalogAnswers } from "@/lib/quiz-data";
+import type { FaseProyecto, GeminiReport } from "@/types/report";
 
 const MODEL = "gemini-2.5-flash";
 
@@ -24,7 +25,7 @@ REGLAS ESTRICTAS:
 const JSON_ONLY_INSTRUCTION =
   "Devuelve UNICAMENTE un JSON valido. No uses bloques de codigo markdown, no incluyas fences tipo json ni texto adicional. Solo el objeto JSON puro.";
 
-function buildUserPrompt(answers: QuizAnswers): string {
+function buildUserPrompt(answers: CatalogAnswers): string {
   return `Brief del cliente:
 - Espacio: ${answers.espacio}
 - Atmósfera deseada: ${answers.sensacion}
@@ -60,7 +61,7 @@ Devolvé este JSON:
 }`;
 }
 
-function buildFullPrompt(answers: QuizAnswers): string {
+function buildFullPrompt(answers: CatalogAnswers): string {
   return `${SYSTEM_PROMPT}
 
 ${buildUserPrompt(answers)}
@@ -233,7 +234,7 @@ function normalizeMuestras(
 }
 
 export async function generateInteriorReport(
-  answers: QuizAnswers
+  answers: CatalogAnswers
 ): Promise<GeminiReport> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
